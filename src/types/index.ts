@@ -18,6 +18,8 @@ interface User {
 // Component props
 interface TaskListProps {
   tasks: Task[];
+  onDelete: (id: number) => void;      // Fn to handle task deletion. Tells TS that this fn takes a number (task id) and returns void (nothing).
+  onAdd: (task: Task) => void;         // Fn to handle adding a new task. Tells TS that this fn takes a Task object and returns void (nothing).
 }
 
 // Form Data
