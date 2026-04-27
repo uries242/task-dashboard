@@ -23,17 +23,17 @@ function TaskList({ tasks, onDelete, onAdd }: TaskListProps) {
           type="text"
           placeholder="Task title"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={(event) => setTitle(event.target.value)}
         />
 
         <textarea
           placeholder="Task description"
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          onChange={(event) => setDescription(event.target.value)}
         />
 
         <button type="submit">Add Task</button>
-        
+
       </form>
 
       <ul>
