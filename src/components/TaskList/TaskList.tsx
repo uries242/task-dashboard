@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import type { TaskListProps } from '../../types/index.ts';
+import type { Task, TaskListProps } from '../../types/index.ts';
 
 // Component 
-function TaskList({ tasks, onDelete, onAdd }: TaskListProps) {
+function TaskList({ tasks, onDelete, onAdd, onStatusUpdate }: TaskListProps) {
     const [ title, setTitle ] = useState('');
     const [ description, setDescription ] = useState('');
+    const [sortBy, setSortBy] = useState<'title' | 'status' | 'dueDate'>('title');
 
 
     function handleSubmit(event: React.FormEvent ){
@@ -13,9 +14,15 @@ function TaskList({ tasks, onDelete, onAdd }: TaskListProps) {
         setTitle('');
         setDescription('');
     }
-    
-  
-    // Render the list of tasks  
+
+    const sortedTasks = [...tasks].sort((a, b) => {
+        if (sortBy === 'title') return a.title.localeCompare(b.title);
+        if (sortBy === 'status') return a.status.localeCompare(b.status);
+        if (sortBy === 'dueDate') return a.dueDate.getTime() - b.dueDate.getTime();
+        return 0;
+    });
+
+    // Render the list of tasks
   return (
     <div>
       <form onSubmit={handleSubmit}>
@@ -36,10 +43,24 @@ function TaskList({ tasks, onDelete, onAdd }: TaskListProps) {
 
       </form>
 
+      <select value={sortBy} onChange={(e) => setSortBy(e.target.value as 'title' | 'status' | 'dueDate')}>
+        <option value="title">Sort by Title</option>
+        <option value="status">Sort by Status</option>
+        <option value="dueDate">Sort by Due Date</option>
+      </select>
+
       <ul>
-        {tasks.map((task) => (
+        {sortedTasks.map((task) => (
           <li key={task.id}>
-            <strong>{task.title}</strong> — {task.status}
+            <strong>{task.title}</strong>
+            <select
+                value={task.status}
+                onChange={(event) => onStatusUpdate(task.id, event.target.value as Task['status'])}
+            >
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+             </select>
             <button onClick={() => onDelete(task.id)}>Delete</button>
           </li>
         ))}

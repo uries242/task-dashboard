@@ -7,8 +7,6 @@ const sampleTasks: Task[] = [
   { id: 2, title: 'Complete SBA9', description: 'Render tasks from state', status: 'in-progress', dueDate: new Date('2026-04-30') },
 ];
 
-
-
 function App() {
   const [tasks, setTasks] = useState<Task[]>(sampleTasks);
   
@@ -21,11 +19,15 @@ function App() {
   function handleDelete(id: number) {
   setTasks(tasks.filter((task) => task.id !== id));
   }
+
+function handleStatusUpdate(id: number, newStatus: Task['status']) {
+  setTasks(tasks.map((task) => task.id === id ? { ...task, status: newStatus } : task));
+}
   
   return (
     <>
       <h1>Task Dashboard</h1>
-      <TaskList tasks={tasks} onDelete={handleDelete} onAdd={addTask} />
+<TaskList tasks={tasks} onDelete={handleDelete} onAdd={addTask} onStatusUpdate={handleStatusUpdate} />
     </>
   );
 }
