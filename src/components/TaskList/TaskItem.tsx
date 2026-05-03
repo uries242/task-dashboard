@@ -23,7 +23,6 @@ function TaskItem ({ task, onStatusChange, onDelete }: TaskItemProps) {
         </li>
     );
 }
-
 export default TaskItem;
 
 

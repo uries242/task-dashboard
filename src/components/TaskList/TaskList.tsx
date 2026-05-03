@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { TaskListProps } from '../../types/index.ts';
 import TaskItem from './TaskItem.tsx';
 
-// Component
 function TaskList({ tasks, onStatusChange, onDelete }: TaskListProps) {
     const [sortBy, setSortBy] = useState<'title' | 'status' | 'dueDate'>('title');
     const [searchQuery, setSearchQuery] = useState('');
@@ -16,8 +15,6 @@ function TaskList({ tasks, onStatusChange, onDelete }: TaskListProps) {
 
     const filteredTasks = sortedTasks.filter(task => task.title.toLowerCase().includes(searchQuery.toLowerCase()));
 
-
-    // Render the list of tasks
   return (
     <div className="bg-white rounded-xl shadow p-6 max-w-2xl mx-auto">
 
@@ -31,6 +28,7 @@ function TaskList({ tasks, onStatusChange, onDelete }: TaskListProps) {
           <option value="status">Sort by Status</option>
           <option value="dueDate">Sort by Due Date</option>
         </select>
+
         <input
           type="text"
           placeholder="Search tasks..."
@@ -54,6 +52,5 @@ function TaskList({ tasks, onStatusChange, onDelete }: TaskListProps) {
     </div>
   );
 }
-
 
 export default TaskList;

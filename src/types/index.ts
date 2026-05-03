@@ -20,7 +20,6 @@ interface TaskListProps {
   tasks: Task[];
   onStatusChange: (taskId: string, newStatus: TaskStatus) => void;      
   onDelete: (taskId: string) => void;         
-
 }
 
 interface TaskItemProps {
@@ -29,13 +28,11 @@ interface TaskItemProps {
   onDelete: (taskId: string) => void;
 }
 
-interface TaskItemProps {
-  task: Task;
-  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
-  onDelete: (taskId: string) => void;
+interface TaskFilterProps {
+  onFilterChange: (filters: {
+    status?: TaskStatus;
+    priority?: 'low' | 'medium' | 'high';
+  }) => void;
 }
 
-
-
-
-export type { Task, TaskListProps, User, TaskItemProps };
+export type { Task, User, TaskListProps, TaskItemProps, TaskFilterProps };
