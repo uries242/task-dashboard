@@ -18,7 +18,7 @@ function TaskFilter({ onFilterChange }: TaskFilterProps) {
   }
 
   return (
-    <div className="flex gap-4 mb-6">
+    <div className="flex gap-4 mb-6 justify-center">
       <div>
         <label className="block text-sm text-gray-600 mb-1">Status</label>
         <select value={status} onChange={handleStatusChange} className="border border-gray-300 rounded px-3 py-2">

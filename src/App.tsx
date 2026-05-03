@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import TaskList from './components/TaskList/TaskList';
-import TaskFilter from './components/TaskFilter/TaskFilter.tsx'
+import TaskFilter from './components/TaskFilter/TaskFilter.tsx';
+import TaskForm from './components/TaskForm/TaskForm.tsx';
 import type { Task, TaskStatus } from './types/index.ts';
 
-
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([]); // Starts with wmpty array
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [filters, setFilters] = useState<{ status?: TaskStatus; priority?: 'low' | 'medium' | 'high' }>({});
-  
+
   function handleDelete(taskId: string) {
     setTasks(tasks.filter((task) => task.id !== taskId));
   }
@@ -23,8 +23,9 @@ function App() {
   });
 
   return (
-    <div className="min-h-screen  bg-gray-100  p-8">
-      <h1 className="text-3xl  font-bold  text-gray-800  mb-6"> Task Dashboard </h1>
+    <div className="min-h-screen bg-gray-100 p-8">
+      <h1 className="text-3xl text-center font-bold text-gray-800 mb-6">Task Dashboard</h1>
+      <TaskForm onAdd={(task) => setTasks([...tasks, task])} />
       <TaskFilter onFilterChange={setFilters} />
       <TaskList tasks={filteredTasks} onDelete={handleDelete} onStatusChange={handleStatusChange} />
     </div>

@@ -35,4 +35,8 @@ interface TaskFilterProps {
   }) => void;
 }
 
-export type { Task, User, TaskListProps, TaskItemProps, TaskFilterProps };
+interface TaskFormProps {
+  onAdd: (task: Task) => void;
+}
+
+export type { Task, User, TaskListProps, TaskItemProps, TaskFilterProps, TaskFormProps };
