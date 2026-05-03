@@ -1,72 +1,59 @@
-import React, { useState } from 'react';
-import type { Task, TaskListProps } from '../../types/index.ts';
+import { useState } from 'react';
+import type { TaskListProps } from '../../types/index.ts';
+import TaskItem from './TaskItem.tsx';
 
-// Component 
-function TaskList({ tasks, onDelete, onAdd, onStatusUpdate }: TaskListProps) {
-    const [ title, setTitle ] = useState('');
-    const [ description, setDescription ] = useState('');
+// Component
+function TaskList({ tasks, onStatusChange, onDelete }: TaskListProps) {
     const [sortBy, setSortBy] = useState<'title' | 'status' | 'dueDate'>('title');
-
-
-    function handleSubmit(event: React.FormEvent ){
-        event.preventDefault();
-        onAdd({ id: Date.now(), title, description, status: 'pending', dueDate: new Date() });
-        setTitle('');
-        setDescription('');
-    }
+    const [searchQuery, setSearchQuery] = useState('');
 
     const sortedTasks = [...tasks].sort((a, b) => {
         if (sortBy === 'title') return a.title.localeCompare(b.title);
         if (sortBy === 'status') return a.status.localeCompare(b.status);
-        if (sortBy === 'dueDate') return a.dueDate.getTime() - b.dueDate.getTime();
+        if (sortBy === 'dueDate') return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
         return 0;
     });
 
+    const filteredTasks = sortedTasks.filter(task => task.title.toLowerCase().includes(searchQuery.toLowerCase()));
+
+
     // Render the list of tasks
   return (
-    <div>
-      <form onSubmit={handleSubmit}>
+    <div className="bg-white rounded-xl shadow p-6 max-w-2xl mx-auto">
+
+      <div className="flex gap-2 mb-4">
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value as 'title' | 'status' | 'dueDate')}
+          className="border border-gray-300 rounded px-3 py-2"
+        >
+          <option value="title">Sort by Title</option>
+          <option value="status">Sort by Status</option>
+          <option value="dueDate">Sort by Due Date</option>
+        </select>
         <input
           type="text"
-          placeholder="Task title"
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
+          placeholder="Search tasks..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="border border-gray-300 rounded px-3 py-2 flex-1"
         />
+      </div>
 
-        <textarea
-          placeholder="Task description"
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-        />
-
-        <button type="submit">Add Task</button>
-
-      </form>
-
-      <select value={sortBy} onChange={(e) => setSortBy(e.target.value as 'title' | 'status' | 'dueDate')}>
-        <option value="title">Sort by Title</option>
-        <option value="status">Sort by Status</option>
-        <option value="dueDate">Sort by Due Date</option>
-      </select>
-
-      <ul>
-        {sortedTasks.map((task) => (
-          <li key={task.id}>
-            <strong>{task.title}</strong>
-            <select
-                value={task.status}
-                onChange={(event) => onStatusUpdate(task.id, event.target.value as Task['status'])}
-            >
-            <option value="pending">Pending</option>
-            <option value="in-progress">In Progress</option>
-            <option value="completed">Completed</option>
-             </select>
-            <button onClick={() => onDelete(task.id)}>Delete</button>
-          </li>
+      <ul className="space-y-2">
+        {filteredTasks.map((task) => (
+          <TaskItem
+           key={task.id}
+           task={task}
+           onStatusChange={onStatusChange}
+           onDelete={onDelete}
+          />
         ))}
       </ul>
+
     </div>
   );
 }
+
 
 export default TaskList;

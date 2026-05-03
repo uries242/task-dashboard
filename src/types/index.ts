@@ -1,13 +1,14 @@
-// Task data structure
+export type TaskStatus = 'pending' | 'in-progress' | 'completed';
+
 interface Task {
-  id: number;
+  id: string;
   title: string;
   description: string;
-  status: 'pending' | 'in-progress' | 'completed';
-  dueDate: Date;
+  status: TaskStatus;
+  priority: 'low' | 'medium' | 'high';
+  dueDate: string;
 }
 
-// User data structure
 interface User {
   id: number;
   name: string;
@@ -15,22 +16,26 @@ interface User {
   role: 'admin' | 'user';
 }
 
-// Component props
 interface TaskListProps {
   tasks: Task[];
-  onDelete: (id: number) => void;      
-  onAdd: (task: Task) => void;         
-  onStatusUpdate: (id: number, status: Task['status']) => void; 
+  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;      
+  onDelete: (taskId: string) => void;         
+
+}
+
+interface TaskItemProps {
+  task: Task;
+  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+  onDelete: (taskId: string) => void;
+}
+
+interface TaskItemProps {
+  task: Task;
+  onStatusChange: (taskId: string, newStatus: TaskStatus) => void;
+  onDelete: (taskId: string) => void;
 }
 
 
 
-// Form Data
 
-
-
-// Filter options
-
-
-
-export type { Task, TaskListProps, User };
+export type { Task, TaskListProps, User, TaskItemProps };
